@@ -34,7 +34,9 @@ export const protectedRouteRedirect = ({
 	if (!routeId || !protectedRoutes.some((route) => routeId.startsWith(route))) return null;
 
 	const redirect = encodeURIComponent(url.pathname + url.search);
-	const headers = new Headers({ location: `${loginPath}?redirect=${redirect}` });
+	// a login path may come with a query of its own
+	const separator = loginPath.includes('?') ? '&' : '?';
+	const headers = new Headers({ location: `${loginPath}${separator}redirect=${redirect}` });
 
 	// append, not set — a redirect may need to expire several cookies.
 	for (const name of clearCookies) headers.append('set-cookie', expire(name));
