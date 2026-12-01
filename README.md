@@ -39,15 +39,25 @@ extra segments can still satisfy a single `[param]`.
 ## `proxy(url, event)`
 
 Forwards the current request to `url` and returns the upstream response. Strips
-hop-by-hop headers and pins `accept-encoding: identity` so the body streams
-through untouched. The incoming `event.request.headers` is copied, never
-mutated.
+hop-by-hop headers in both directions (`connection`, `keep-alive`,
+`transfer-encoding`, `upgrade`, `te`, `trailer`, the `proxy-*` ones, whatever
+`Connection` names, and `expect`) and pins `accept-encoding: identity` so the
+body streams through untouched. The incoming `event.request.headers` is copied,
+never mutated.
+
+When the upstream does not answer, the result is a `502` response and a line on
+`console.error`, not a thrown error.
 
 ## `protectedRouteRedirect(options)`
 
 Returns a 302 to `loginPath` (with the original destination in a `redirect`
 query parameter) when an unauthenticated request matches one of
 `protectedRoutes` by route-id prefix, or `null` when the request may proceed.
+
+`event.route.id` says where a page or an endpoint lives, not where a remote
+function does. A `query` has no route id, and for a `form` or a `command` it is
+the page the browser says the call came from. Neither is protected by this:
+a remote function checks the session itself.
 
 ```ts
 protectedRouteRedirect({
