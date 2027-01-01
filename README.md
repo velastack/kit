@@ -8,7 +8,7 @@ database or backend.
 npm install @velastack/kit
 ```
 
-Requires SvelteKit 3 and Node 22.17 or later. SvelteKit 2 projects stay on
+Requires SvelteKit 3 and Node 24.22 or later. SvelteKit 2 projects stay on
 `@velastack/kit@^0.3`.
 
 ## `Match<RouteId>`
